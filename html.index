@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mind the Gap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--card:#17171a;--card2:#222226;--ink:#f4f4f2;--mut:#a4a4aa;--rule:#2d2d32;--y:#FFD12E;--o:#FF7A2E;--g:#3BD16F;--b:#4D86FF;--p:#FF4FA3;--r:#FF5A4F}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#050506;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Inter Tight",Inter,sans-serif;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.stage{min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:56px;padding:24px}
+.side{max-width:330px}
+.side h1{font-size:40px;line-height:1.05}
+.side h1 span{display:block;font-size:17px;color:var(--mut);font-family:Inter;font-weight:500;margin-top:10px;line-height:1.4}
+.side ol{padding-left:20px;margin:22px 0;color:#d6d6d8}.side li{margin:8px 0}
+.route{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--y) 0 25%,var(--o) 0 50%,var(--p) 0 75%,var(--b) 0);margin:22px 0}
+.small{font-size:13px;color:var(--mut)}
+.phone{position:relative;width:400px;height:min(860px,calc(100dvh - 48px));background:var(--bg);border-radius:44px;border:10px solid #1c1c1f;box-shadow:0 30px 80px #000a;display:flex;flex-direction:column;overflow:hidden}
+@media(max-width:900px){.side{display:none}.stage{padding:0}.phone{width:100%;height:100dvh;border:0;border-radius:0}}
+header{padding:18px 18px 12px;display:flex;align-items:center;gap:10px}
+header b{font-family:"Inter Tight";font-size:20px;font-weight:800}
+.stats{margin:0 14px 6px;background:var(--y);color:#111;border-radius:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 6px}
+.stats div{padding:0 10px;border-left:1px solid #0002}.stats div:first-child{border:0}
+.stats small{display:block;font-size:12px;font-weight:600;opacity:.75}
+.stats .num{font-size:21px;font-weight:800;white-space:nowrap}
+main{flex:1;overflow-y:auto;padding:8px 14px 20px}
+h2{font-size:15px;font-weight:700;margin:20px 4px 10px;display:flex;justify-content:space-between;align-items:baseline}
+h2 button{font:600 13px Inter;color:var(--y)}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:10px}
+.alert{background:#2a1512;border:1px solid #5a2620;border-radius:16px;padding:12px 14px;margin-top:8px;font-size:14px}
+.alert b{color:#ffb4ac}
+.tip{background:var(--card2);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:14px;color:#d6d6d8}
+.lrow{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:14px;padding:11px 12px;margin-bottom:8px;width:100%;text-align:left;min-height:48px}
+.bad{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:800 12px "Inter Tight";color:#fff;flex:none;box-shadow:0 0 0 1px #fff3 inset}
+.lrow .nm{font-weight:600;flex:1}
+.sev{font-size:13px;font-weight:600;white-space:nowrap}
+.s-good{color:var(--g)}.s-minor{color:var(--y)}.s-severe{color:var(--r)}.s-closure{color:var(--o)}
+.jc{display:flex;gap:12px;background:var(--card);border-radius:16px;padding:13px 13px 13px 0;margin-bottom:10px;width:100%;text-align:left;overflow:hidden}
+.strip{width:5px;border-radius:0 4px 4px 0;flex:none;box-shadow:0 0 0 1px #fff2 inset}
+.jc .t{font-weight:600;font-size:15px;line-height:1.3}
+.jc .m{font-size:13px;color:var(--mut);margin-top:3px}
+.jc .body{flex:1}
+.chip{align-self:center;flex:none;font:700 12px Inter;padding:6px 10px;border-radius:99px;white-space:nowrap}
+.c-y{background:var(--y);color:#111}.c-o{background:var(--o);color:#111}.c-g{background:var(--g);color:#06210f}.c-b{background:#1d2c55;color:#b8ccff}.c-n{background:var(--card2);color:var(--mut)}
+.pills{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px}
+.pill{flex:none;padding:8px 14px;border-radius:99px;background:var(--card);font-size:14px;font-weight:600;min-height:40px}
+.pill.on{background:var(--ink);color:#111}
+.big{font-size:44px;font-weight:800;line-height:1.05}
+.pot{display:flex;align-items:center;gap:12px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.pot .nm{flex:1}.pot .nm b{display:block}.pot .nm span{font-size:13px;color:var(--mut)}
+.pot .num{font-size:20px;font-weight:800}
+.def{font-size:12px;font-weight:700;padding:5px 9px;border-radius:99px;background:var(--card2);color:var(--mut);min-height:30px}
+.def.on{background:var(--ink);color:#111}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--rule);padding:6px 6px 10px;background:#0e0e10}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600;color:var(--mut);padding:6px 0;min-height:48px}
+nav button.on{color:var(--y)}
+nav svg{width:22px;height:22px}
+.scrim{position:absolute;inset:0;background:#000a;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;overflow-y:auto;background:#141416;border-radius:26px 26px 0 0;padding:10px 18px 24px;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:#444;margin:0 auto 14px}
+.sheet h3{font-size:24px;line-height:1.1}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 6px;position:relative}
+.steps::before{content:"";position:absolute;left:12%;right:12%;top:8px;height:4px;background:#333;border-radius:2px}
+.steps .fill{position:absolute;left:12%;top:8px;height:4px;background:var(--y);border-radius:2px;transition:width .6s}
+.steps div{text-align:center;font-size:12px;font-weight:600;color:var(--mut);position:relative}
+.steps i{display:block;width:20px;height:20px;border-radius:50%;margin:0 auto 6px;background:#333;border:4px solid #141416}
+.steps .done{color:var(--ink)}.steps .done i{background:var(--y)}
+.chk{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.chk svg{flex:none;width:22px;height:22px;margin-top:1px}
+.chk b{display:block;font-size:15px}.chk span{font-size:13px;color:var(--mut)}
+.btn{display:block;width:100%;min-height:52px;border-radius:16px;background:var(--y);color:#111;font:800 16px "Inter Tight";margin-top:14px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:var(--card2);color:var(--ink)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-top:14px;color:#d6d6d8}
+.consent input{width:22px;height:22px;accent-color:var(--y);flex:none;margin:0}
+.note{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.seg button{background:var(--card);border-radius:12px;padding:10px;font-weight:600;font-size:14px;min-height:44px}
+.seg button.on{background:var(--ink);color:#111}
+select{width:100%;margin-top:12px;font:16px Inter;background:var(--card);color:var(--ink);border:1px solid var(--rule);border-radius:12px;padding:12px;min-height:48px}
+label.lab{display:block;font-size:13px;color:var(--mut);margin-top:16px}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;background:var(--ink);color:#111;font-weight:600;font-size:14px;padding:12px 14px;border-radius:14px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.sweep{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="side">
+    <h1>Mind the Gap<span>Tube delay refunds that find you, get claimed with one tap, and land in a savings pot.</span></h1>
+    <div class="route"></div>
+    <ol>
+      <li>Tap the yellow <b>Eligible</b> journey.</li>
+      <li>Check the eligibility rules, tick consent and send the claim.</li>
+      <li>Simulate TfL's refund landing and watch it sweep into your pot.</li>
+      <li>In <b>Lines</b>, set a disruption and its cause, then log a delayed journey. Try a strike to see a claim refused.</li>
+    </ol>
+    <p class="small">Journeys, card data and TfL line status are simulated sample data. The eligibility rules follow TfL's published service delay refund policy.</p>
+  </div>
+
+  <div class="phone" id="app">
+    <header>
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="19" width="11" height="5" rx="2.5" fill="var(--y)"/><rect x="19" y="19" width="11" height="5" rx="2.5" fill="var(--y)"/><circle cx="16" cy="11" r="5" fill="var(--o)"/><path d="M16 8.5v5" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>
+      <b>Mind the Gap</b>
+    </header>
+    <div class="stats" id="stats"></div>
+    <main id="view"></main>
+    <nav id="nav"></nav>
+    <div class="scrim" id="scrim"></div>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const DAY=864e5,now=new Date();
+const LINES=[
+ {id:'victoria',n:'Victoria',c:'#0098D4',mode:'tube',st:['Highbury & Islington','Oxford Circus','Brixton','Euston','Victoria','Walthamstow Central']},
+ {id:'northern',n:'Northern',c:'#000000',mode:'tube',st:['King’s Cross','Euston','Camden Town','Bank','Clapham Common','Archway']},
+ {id:'jubilee',n:'Jubilee',c:'#A0A5A9',mode:'tube',st:['Stratford','Canary Wharf','London Bridge','Waterloo','Bond Street','Baker Street']},
+ {id:'central',n:'Central',c:'#E32017',mode:'tube',st:['Liverpool Street','Bank','Holborn','Oxford Circus','Notting Hill Gate','Stratford']},
+ {id:'piccadilly',n:'Piccadilly',c:'#003688',mode:'tube',st:['Hammersmith','Holborn','King’s Cross','Finsbury Park','Leicester Square','Earl’s Court']},
+ {id:'district',n:'District',c:'#00782A',mode:'tube',st:['Upminster','Barking','West Ham','Tower Hill','Embankment','Earl’s Court']},
+ {id:'elizabeth',n:'Elizabeth line',c:'#6950A1',mode:'elizabeth',st:['Liverpool Street','Paddington','Whitechapel','Farringdon','Tottenham Court Road','Slough']},
+ {id:'overground',n:'Overground',c:'#EE7C0E',mode:'overground',st:['Whitechapel','Highbury & Islington','Dalston Junction','Canada Water','Shoreditch High Street','Barking Riverside']},
+ {id:'dlr',n:'DLR',c:'#00A4A7',mode:'dlr',st:['Bank','Lewisham','Canary Wharf','Stratford','Shadwell','Greenwich']}];
+const L=Object.fromEntries(LINES.map(l=>[l.id,l]));
+const CAUSES={signal:['Signal failure',1],train:['Faulty train',1],track:['Track fault',1],overrun:['Engineering works overran',1],staff:['Staff shortage',1],strike:['Strike action',0],security:['Security alert',0],weather:['Bad weather',0],customer:['Customer incident',0],planned:['Planned engineering works',0]};
+const TH={tube:15,dlr:15,overground:30,elizabeth:30};
+const SEV={good:'Good service',minor:'Minor delays',severe:'Severe delays',closure:'Part closure'};
+const status={};LINES.forEach(l=>status[l.id]={sev:'good',cause:'signal'});
+status.victoria={sev:'severe',cause:'signal'};status.northern={sev:'closure',cause:'planned'};
+const POTS=[{id:'savings',n:'Savings Space',d:'Holiday fund',c:'var(--g)',base:5.6},{id:'treat',n:'Treat Yourself',d:'Guilt-free spending',c:'var(--p)',base:3.1},{id:'charity',n:'Charity',d:'Given away monthly',c:'var(--o)',base:0},{id:'perks',n:'Travel perks',d:'Next: lounges and upgrades',c:'var(--b)',base:0}];
+const P=Object.fromEntries(POTS.map(p=>[p.id,p]));
+let defPot='savings',tab='home',filter='all',openId=null,pickPot=null,consent=false,nextId=100;
+const at=(days,hm)=>{const d=new Date(now.getTime()-days*DAY);const[h,m]=hm.split(':');d.setHours(+h,+m,0,0);return d};
+let J=[
+ {id:1,from:'Highbury & Islington',to:'Oxford Circus',line:'victoria',date:at(3,'08:12'),took:41,usual:16,cause:'signal',fare:2.9,state:'new'},
+ {id:2,from:'Oxford Circus',to:'Brixton',line:'victoria',date:at(6,'18:40'),took:38,usual:16,cause:'train',fare:2.8,state:'claimed',pot:'savings'},
+ {id:3,from:'Liverpool Street',to:'Paddington',line:'elizabeth',date:at(9,'09:02'),took:52,usual:17,cause:'track',fare:2.8,state:'saved',pot:'savings'},
+ {id:4,from:'Stratford',to:'Canary Wharf',line:'jubilee',date:at(1,'08:30'),took:34,usual:12,cause:'signal',fare:2.8,state:'new'},
+ {id:5,from:'King’s Cross',to:'Bank',line:'northern',date:at(2.4,'17:55'),took:37,usual:11,cause:'strike',fare:2.9,state:'new'},
+ {id:6,from:'Whitechapel',to:'Highbury & Islington',line:'overground',date:at(4,'19:15'),took:44,usual:20,cause:'signal',fare:2.1,state:'new'},
+ {id:7,from:'Hammersmith',to:'Holborn',line:'piccadilly',date:at(12,'08:05'),took:31,usual:19,cause:'train',fare:2.9,state:'new'},
+ {id:8,from:'Bank',to:'Lewisham',line:'dlr',date:at(33,'18:20'),took:40,usual:20,cause:'overrun',fare:2.1,state:'new'}];
+const money=v=>'£'+v.toFixed(2);
+const delay=j=>j.took-j.usual;
+const fmt=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})+', '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+function check(j){
+ const l=L[j.line],th=TH[l.mode],d=delay(j),age=(now-j.date)/DAY,c=CAUSES[j.cause];
+ const checks=[
+  {t:`Delayed ${th} minutes or more`,ok:d>=th,s:`${d} min late against a usual ${j.usual} min. ${l.n} needs ${th}.`},
+  {t:'Cause within TfL’s control',ok:!!c[1],s:c[1]?`${c[0]}: this counts.`:`${c[0]}: TfL doesn’t refund this.`},
+  {t:'Inside the 28-day window',ok:age<=28,s:age<=28?`${Math.max(1,Math.floor(28-age))} days left to claim.`:`${Math.floor(age)} days ago, so the window has closed.`},
+  {t:'48 hours passed, no auto-refund',ok:age>=2,s:age>=2?'TfL hasn’t refunded this automatically.':`We’ll check again in ${Math.ceil((2-age)*24)} h, in case TfL refunds it first.`}];
+ const ok=checks.every(x=>x.ok),wait=!checks[3].ok&&checks.slice(0,3).every(x=>x.ok);
+ return{checks,ok,wait,fail:checks.find(x=>!x.ok)};
+}
+function chip(j){
+ if(j.state==='saved')return['g','Saved '+money(j.fare)];
+ if(j.state==='landed')return['g','Landed '+money(j.fare)];
+ if(j.state==='claimed')return['o','Claimed '+money(j.fare)];
+ if(delay(j)<5)return['n','On time'];
+ const e=check(j);if(e.ok)return['y','Eligible '+money(j.fare)];if(e.wait)return['b','Check in 48h'];return['n','Not eligible'];
+}
+const potBal=id=>P[id].base+J.filter(j=>j.state==='saved'&&j.pot===id).reduce((a,j)=>a+j.fare,0);
+const total=()=>POTS.reduce((a,p)=>a+potBal(p.id),0);
+function stats(){
+ const el=J.filter(j=>j.state==='new'&&check(j).ok),way=J.filter(j=>j.state==='claimed'||j.state==='landed');
+ $('#stats').innerHTML=`<div><small>Saved so far</small><span class="num">${money(total())}</span></div><div><small>Eligible now</small><span class="num">${el.length?money(el.reduce((a,j)=>a+j.fare,0)):'—'}</span></div><div><small>On its way</small><span class="num">${money(way.reduce((a,j)=>a+j.fare,0))}</span></div>`;
+}
+const badge=l=>`<span class="bad" style="background:${l.c}">${l.n[0]}</span>`;
+const lineRow=id=>{const l=L[id],s=status[id];return`<button class="lrow" data-line="${id}">${badge(l)}<span class="nm">${l.n}</span><span class="sev s-${s.sev}">${SEV[s.sev]}</span></button>`};
+const jcard=j=>{const l=L[j.line],[k,t]=chip(j);return`<button class="jc" data-j="${j.id}"><span class="strip" style="background:${l.c}"></span><span class="body"><span class="t">${j.from} → ${j.to}</span><span class="m" style="display:block">${l.n} · ${fmt(j.date)}</span><span class="m" style="display:block">Took ${j.took} min, usually ${j.usual}</span></span><span class="chip c-${k}">${t}</span></button>`};
+const sorted=()=>[...J].sort((a,b)=>b.date-a.date);
+const myLines=()=>[...new Set(sorted().map(j=>j.line))].slice(0,4);
+function home(){
+ const hit=myLines().filter(id=>status[id].sev!=='good');
+ return(hit.length?hit.map(id=>{const s=status[id];return`<div class="alert"><b>${L[id].n}: ${SEV[s.sev].toLowerCase()}</b>, ${CAUSES[s.cause][0].toLowerCase()}. ${CAUSES[s.cause][1]?'If you’re caught in it, we’ll spot the delay and check your refund.':'This cause isn’t refundable by TfL, so we won’t claim for it.'}</div>`}).join(''):'')
+ +`<h2>Your lines now<button data-tab="lines">All lines</button></h2>${myLines().map(lineRow).join('')}`
+ +`<h2>Recent journeys<button data-tab="journeys">All refunds</button></h2>${sorted().slice(0,5).map(jcard).join('')}`
+ +`<p class="small" style="text-align:center;margin-top:14px">Sample journeys · TfL status simulated for the demo</p>`;
+}
+const FILT={all:['All',()=>true],eligible:['Eligible',j=>j.state==='new'&&check(j).ok],claimed:['Claimed',j=>j.state==='claimed'||j.state==='landed'],saved:['Saved',j=>j.state==='saved'],no:['Not eligible',j=>j.state==='new'&&!check(j).ok]};
+function journeys(){
+ const list=sorted().filter(FILT[filter][1]);
+ return`<h2>Journeys</h2><div class="pills">${Object.entries(FILT).map(([k,[t]])=>`<button class="pill${k===filter?' on':''}" data-f="${k}">${t}</button>`).join('')}</div>`+(list.length?list.map(jcard).join(''):`<div class="card small">Nothing here yet.</div>`);
+}
+function pots(){
+ const saved=sorted().filter(j=>j.state==='saved');
+ return`<div class="card" style="margin-top:12px"><span class="small">Across your savings pots</span><div class="big num">${money(total())}</div><div class="route" style="margin:14px 0 4px"></div><span class="small">New refunds go to the pot marked default.</span></div>`
+ +`<h2>Pots</h2>${POTS.map(p=>`<div class="card pot"><span class="dot" style="background:${p.c}"></span><span class="nm"><b>${p.n}</b><span>${p.d}</span></span><span style="text-align:right"><span class="num" style="display:block">${money(potBal(p.id))}</span><button class="def${p.id===defPot?' on':''}" data-pot="${p.id}">${p.id===defPot?'Default':'Make default'}</button></span></div>`).join('')}`
+ +`<h2>Swept in</h2>${saved.length?saved.map(j=>`<div class="card pot"><span class="dot" style="background:${L[j.line].c}"></span><span class="nm"><b>${j.from} → ${j.to}</b><span>${L[j.line].n} refund to ${P[j.pot].n}</span></span><span class="num">+${money(j.fare)}</span></div>`).join(''):'<div class="card small">No refunds swept yet.</div>'}`;
+}
+function lines(){
+ return`<div class="tip">Demo controls: tap a line to set its status and cause, then log a delayed journey on it.</div><h2>All lines</h2>${LINES.map(l=>lineRow(l.id)).join('')}`;
+}
+const ICONS={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',journeys:'<path d="M4 6h16M4 12h16M4 18h10"/>',pots:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5c0-1.2 1.1-2 2.5-2s2.5.8 2.5 2-1.1 1.6-2.5 1.6-2.5.6-2.5 1.8 1.1 2 2.5 2 2.5-.8 2.5-2"/>',lines:'<path d="M5 4v16M12 4v16M19 4v16M5 9h14M5 15h14"/>'};
+const NAMES={home:'Home',journeys:'Journeys',pots:'Pots',lines:'Lines'};
+function render(){
+ stats();
+ $('#view').innerHTML={home,journeys,pots,lines}[tab]();
+ $('#nav').innerHTML=Object.keys(NAMES).map(k=>`<button class="${k===tab?'on':''}" data-tab="${k}" aria-current="${k===tab}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>${NAMES[k]}</button>`).join('');
+}
+const tick=ok=>ok?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="var(--g)"/><path d="M7 12.5l3 3 7-7" fill="none" stroke="#06210f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#3a3a40"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="var(--r)" stroke-width="2.6" stroke-linecap="round"/></svg>';
+function openSheet(html){$('#sheet').innerHTML='<div class="grab"></div>'+html;$('#sheet').classList.add('on');$('#scrim').classList.add('on')}
+function closeSheet(){$('#sheet').classList.remove('on');$('#scrim').classList.remove('on');openId=null;render()}
+function jsheet(){
+ const j=J.find(x=>x.id===openId);if(!j)return;
+ const l=L[j.line],e=check(j);
+ const step={new:e.ok?1:0,claimed:2,landed:2,saved:3}[j.state];
+ let act='';
+ if(j.state==='new'&&e.ok){
+  const pp=pickPot||defPot;
+  act=`<label class="lab">Save the refund to</label><div class="seg">${POTS.map(p=>`<button data-pick="${p.id}" class="${p.id===pp?'on':''}">${p.n}</button>`).join('')}</div>
+  <label class="consent"><input type="checkbox" id="cons" ${consent?'checked':''}> I made this journey on the ${l.n} at these times, and I’m happy for Mind the Gap to claim the refund for me.</label>
+  <button class="btn" id="claim" ${consent?'':'disabled'}>Send claim · ${money(j.fare)}</button>`;
+ }else if(j.state==='new'){
+  act=`<div class="note">${e.wait?'Almost there. ':'We won’t claim this one. '}${e.fail.s}</div>`;
+ }else if(j.state==='claimed'){
+  act=`<div class="note">Claim sent to TfL. It refunds the card you travelled with, usually within a few days. When it lands, we’ll move it to <b>${P[j.pot].n}</b>.</div><button class="btn ghost" id="land">Simulate TfL refund landing (demo)</button>`;
+ }else if(j.state==='landed'){
+  act=`<div class="note sweep">${money(j.fare)} landed on your card. Sweeping to ${P[j.pot].n}…</div>`;
+ }else{
+  act=`<div class="note">${money(j.fare)} saved to <b>${P[j.pot].n}</b>. That pot now holds ${money(potBal(j.pot))}.</div><button class="btn ghost" data-close>Done</button>`;
+ }
+ openSheet(`<div style="display:flex;gap:10px;align-items:center">${badge(l)}<span class="small">${l.n} · ${fmt(j.date)}</span></div>
+ <h3 style="margin-top:10px">${j.from} → ${j.to}</h3>
+ <div class="steps"><span class="fill" style="width:${step/3*76}%"></span>${['Delayed','Detected','Claimed','Saved'].map((t,i)=>`<div class="${i<=step?'done':''}"><i></i>${t}</div>`).join('')}</div>
+ ${e.checks.map(c=>`<div class="chk">${tick(c.ok)}<div><b>${c.t}</b><span>${c.s}</span></div></div>`).join('')}
+ ${act}`);
+}
+function lsheet(id){
+ const l=L[id],s=status[id];
+ openSheet(`<div style="display:flex;gap:10px;align-items:center">${badge(l)}<h3>${l.n}</h3></div>
+ <label class="lab">Status (simulated TfL feed)</label>
+ <div class="seg">${Object.entries(SEV).map(([k,t])=>`<button data-sev="${k}" class="${k===s.sev?'on':''}">${t}</button>`).join('')}</div>
+ <label class="lab" for="cause">Cause</label>
+ <select id="cause">${Object.entries(CAUSES).map(([k,[t,ok]])=>`<option value="${k}" ${k===s.cause?'selected':''}>${t}${ok?'':' (not refundable)'}</option>`).join('')}</select>
+ <button class="btn" id="logj" data-l="${id}">Log a delayed journey on this line</button>
+ <p class="small" style="margin-top:10px">Adds a journey from 3 days ago, delayed past the ${TH[l.mode]}-minute rule, with the cause above.</p>`);
+}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2600)}
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('button,#scrim');if(!t)return;
+ if(t.id==='scrim'||t.hasAttribute('data-close'))return closeSheet();
+ if(t.dataset.tab){tab=t.dataset.tab;closeSheet();$('#view').scrollTop=0;return}
+ if(t.dataset.f){filter=t.dataset.f;return render()}
+ if(t.dataset.pot){defPot=t.dataset.pot;toast(`New refunds will go to ${P[defPot].n}`);return render()}
+ if(t.dataset.j){openId=+t.dataset.j;pickPot=null;consent=false;return jsheet()}
+ if(t.dataset.pick){pickPot=t.dataset.pick;return jsheet()}
+ if(t.dataset.line)return lsheet(t.dataset.line);
+ if(t.dataset.sev){const id=$('#logj').dataset.l;status[id].sev=t.dataset.sev;status[id].cause=$('#cause').value;render();return lsheet(id)}
+ if(t.id==='claim'){const j=J.find(x=>x.id===openId);j.state='claimed';j.pot=pickPot||defPot;render();jsheet();return toast(`Claim sent for ${money(j.fare)}`)}
+ if(t.id==='land'){const j=J.find(x=>x.id===openId);j.state='landed';render();jsheet();
+  setTimeout(()=>{j.state='saved';render();if(openId===j.id)jsheet();toast(`${money(j.fare)} swept to ${P[j.pot].n}`)},1500);return}
+ if(t.id==='logj'){const id=t.dataset.l,l=L[id],cause=$('#cause').value;status[id].cause=cause;if(status[id].sev==='good')status[id].sev='severe';
+  const usual=10+Math.floor(Math.random()*10),j={id:nextId++,from:l.st[2],to:l.st[3],line:id,date:at(3,'18:05'),usual,took:usual+TH[l.mode]+6+Math.floor(Math.random()*8),cause,fare:l.mode==='tube'?2.9:2.8,state:'new'};
+  J.push(j);tab='home';render();openId=j.id;pickPot=null;consent=false;jsheet();return}
+});
+document.addEventListener('change',ev=>{
+ if(ev.target.id==='cons'){consent=ev.target.checked;$('#claim').disabled=!consent}
+ if(ev.target.id==='cause'){const id=$('#logj').dataset.l;status[id].cause=ev.target.value;render()}
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#sheet').classList.contains('on'))closeSheet()});
+render();
+}
+</script>
+</body>
+</html>
